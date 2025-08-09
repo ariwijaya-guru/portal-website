@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi SIMS - Update Link Login</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Canva-Inspired Gradient & Color Palette */
+        :root {
+            --bg-color: #F8F7FF;
+            --content-bg: rgba(255, 255, 255, 0.85);
+            --primary-purple: #8A2BE2;
+            --secondary-pink: #EC4899;
+            --accent-teal: #14B8A6;
+            --text-color: #1E1B4B;
+            --footer-bg: #1E1B4B;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Smooth Animated Wallpaper Blobs */
+        .animated-bg { width: 100%; height: 100%; position: fixed; top: 0; left: 0; z-index: -1; overflow: hidden; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; }
+        .blob1 { width: 450px; height: 450px; background-color: var(--primary-purple); top: -150px; left: -150px; animation: move-blob-1 25s infinite alternate ease-in-out; }
+        .blob2 { width: 350px; height: 350px; background-color: var(--secondary-pink); bottom: -100px; right: -100px; animation: move-blob-2 30s infinite alternate ease-in-out; }
+        .blob3 { width: 300px; height: 300px; background-color: var(--accent-teal); bottom: 50%; right: 40%; animation: move-blob-3 20s infinite alternate ease-in-out; }
+
+        @keyframes move-blob-1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(200px, 100px) scale(1.2); } }
+        @keyframes move-blob-2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-200px, -150px) scale(0.8); } }
+        @keyframes move-blob-3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(100px, -200px) scale(1.1); } }
+
+        #splash-screen { background-color: var(--bg-color); transition: opacity 0.7s ease-out; }
+        #main-app-container { transition: opacity 0.7s ease-in; background-color: var(--content-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+
+        /* Standard Banner Slider */
+        .slider-container { display: flex; transition: transform 0.5s ease-in-out; }
+        .slide { min-width: 100%; box-sizing: border-box; background-size: cover; background-position: center; }
+
+        .card-menu { background: rgba(255, 255, 255, 0.7); border-radius: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); }
+        .card-menu:hover { transform: translateY(-8px); box-shadow: 0 12px 40px 0 rgba(138, 43, 226, 0.25); }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-container {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="w-full flex flex-col min-h-screen">
+
+    <div class="animated-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <div id="splash-screen" class="w-full h-screen flex flex-col justify-center items-center fixed top-0 left-0 z-50">
+        <div id="logo-container" class="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-2xl animate-pulse p-2">
+            <img id="splash-logo" src="" alt="Logo Sekolah" class="w-full h-full object-contain rounded-full hidden">
+        </div>
+        <h1 id="splash-school-name" class="text-2xl md:text-3xl font-bold text-[var(--text-color)] mt-6 text-center px-4">Memuat data...</h1>
+        <p class="text-sm md:text-base text-[var(--text-color)]">Sistem Informasi Manajemen</p>
+    </div>
+
+    <div id="main-app" class="opacity-0 flex-grow">
+        <div id="main-app-container" class="max-w-7xl mx-auto my-0 md:my-8 rounded-none md:rounded-2xl shadow-2xl overflow-hidden">
+            <header id="slider-header" class="relative w-full h-48 md:h-72 lg:h-96 overflow-hidden bg-gray-200">
+                <div id="slider" class="slider-container h-full"></div>
+                <div id="slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10"></div>
+            </header>
+
+            <main class="p-4 md:p-8">
+                <!-- Logo di Halaman Utama -->
+                <div id="main-logo-container" class="flex justify-center mb-6 hidden">
+                    <img id="main-logo" src="" alt="Logo Sekolah" class="h-20 md:h-24">
+                </div>
+                
+                <h1 id="welcome-heading" class="text-2xl md:text-3xl font-bold text-center mb-2"></h1>
+                <p class="text-center text-gray-500 mb-8">Jelajahi layanan kami melalui menu di bawah ini.</p>
+                <h2 class="text-xl md:text-2xl font-bold text-[var(--text-color)] mb-6 text-center">Menu Utama</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                    <a href="#" id="menu-website" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-200 to-purple-300 flex items-center justify-center"><i class="fas fa-globe text-3xl text-purple-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Website</span></a>
+                    <a href="#" id="menu-berita" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center"><i class="fas fa-newspaper text-3xl text-pink-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Berita</span></a>
+                    <a href="#" id="menu-event" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-teal-200 to-teal-300 flex items-center justify-center"><i class="fas fa-calendar-days text-3xl text-teal-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Event</span></a>
+                    <a href="#" id="menu-video" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-200 to-blue-300 flex items-center justify-center"><i class="fas fa-video text-3xl text-blue-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Video</span></a>
+                    <a href="#" id="menu-pengumuman" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-200 to-indigo-300 flex items-center justify-center"><i class="fas fa-bullhorn text-3xl text-indigo-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Pengumuman</span></a>
+                    <a href="#" id="menu-login" class="card-menu flex flex-col items-center justify-center p-4 md:p-6 space-y-3 aspect-w-1 aspect-h-1"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-orange-200 to-orange-300 flex items-center justify-center"><i class="fas fa-sign-in-alt text-3xl text-orange-700"></i></div><span class="text-sm md:text-base font-semibold text-center">Login</span></a>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <footer class="w-full bg-[var(--footer-bg)] text-center p-4 text-sm text-white mt-auto">
+        ©2025 Developer: ARI WIJAYA | 
+        <a href="https://youtube.com/@kitabisaberkarya" target="_blank" class="font-bold hover:underline inline-flex items-center space-x-2">
+            <i class="fab fa-youtube text-red-500 text-lg"></i>
+            <span>KITA BISA BERKARYA</span>
+        </a>
+    </footer>
+
+    <!-- Announcement Modal -->
+    <div id="announcement-modal" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-60 p-4">
+        <div class="modal-container bg-white rounded-2xl shadow-xl w-11/12 md:w-2/3 lg:w-1/2 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800 flex items-center"><i class="fas fa-bullhorn mr-3 text-indigo-500"></i>Pengumuman</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <div id="modal-content" class="p-6 overflow-y-auto space-y-4">
+                <!-- Announcements will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZVFLufuu_p5yugnogNyMV9xub5DKjHYIvyi5NpYqpEE2skl2dwVa19sCfbj0oKn-yqg/exec';
+            const splashScreen = document.getElementById('splash-screen');
+            const mainApp = document.getElementById('main-app');
+            const logoContainer = document.getElementById('logo-container');
+            const splashLogo = document.getElementById('splash-logo');
+            const splashSchoolName = document.getElementById('splash-school-name');
+            const welcomeHeading = document.getElementById('welcome-heading');
+            const mainLogoContainer = document.getElementById('main-logo-container');
+            const mainLogo = document.getElementById('main-logo');
+            
+            async function fetchSchoolInfo() {
+                try {
+                    const url = `${SCRIPT_URL}?action=read&sheet=INFO_SEKOLAH`;
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error(`Network response was not ok: ${response.statusText}`);
+                    const result = await response.json();
+                    if (result.status !== 'success' || result.data.length === 0) throw new Error(result.message || 'Format data tidak sesuai.');
+                    
+                    const schoolInfo = result.data[0];
+                    const schoolName = schoolInfo['NAMA SEKOLAH'] || 'Sekolah Kami';
+                    const logoUrl = schoolInfo['LOGO'];
+
+                    // Update Splash Screen & Welcome Heading
+                    splashSchoolName.textContent = schoolName;
+                    welcomeHeading.textContent = `SELAMAT DATANG DI ${schoolName.toUpperCase()}`;
+
+                    if (logoUrl) {
+                        // Update splash screen logo
+                        splashLogo.src = logoUrl;
+                        splashLogo.classList.remove('hidden');
+                        logoContainer.classList.remove('animate-pulse');
+                        
+                        // Update main page logo
+                        mainLogo.src = logoUrl;
+                        mainLogoContainer.classList.remove('hidden');
+                    } else {
+                        logoContainer.innerHTML = '<i class="fas fa-school text-5xl md:text-6xl text-white"></i>';
+                    }
+                    const bannerUrls = [schoolInfo['BANNER_1'], schoolInfo['BANNER_2'], schoolInfo['BANNER_3'], schoolInfo['BANNER_4']].filter(Boolean);
+                    if (bannerUrls.length > 0) {
+                        initBannerSlider(bannerUrls);
+                    } else {
+                        document.getElementById('slider-header').innerHTML = `<div class="flex items-center justify-center h-full"><span class="text-gray-500">Banner tidak ditemukan</span></div>`;
+                    }
+                    updateMenuLinks(schoolInfo);
+                } catch (error) {
+                    console.error('Error saat mengambil info sekolah:', error);
+                    splashSchoolName.textContent = 'Gagal Memuat Data';
+                    welcomeHeading.textContent = 'SELAMAT DATANG';
+                    logoContainer.innerHTML = '<i class="fas fa-exclamation-triangle text-5xl md:text-6xl text-white"></i>';
+                    logoContainer.classList.remove('animate-pulse');
+                }
+            }
+
+            function updateMenuLinks(schoolInfo) {
+                // Handle dynamic links from spreadsheet
+                const menuMapping = {
+                    'menu-website': schoolInfo['WEBSITE'],
+                    'menu-berita': schoolInfo['BERITA'],
+                    'menu-event': schoolInfo['EVENT'],
+                    'menu-video': schoolInfo['VIDEO'],
+                };
+                for (const id in menuMapping) {
+                    const element = document.getElementById(id);
+                    const url = menuMapping[id];
+                    if (element && url) {
+                        element.href = url;
+                        element.target = '_blank';
+                        element.rel = 'noopener noreferrer';
+                    }
+                }
+
+                // Set the 'Login' link statically
+                const menuLogin = document.getElementById('menu-login');
+                if (menuLogin) {
+                    menuLogin.href = 'https://sites.google.com/guru.smk.belajar.id/loginportalwebsite/login';
+                    menuLogin.target = '_blank';
+                    menuLogin.rel = 'noopener noreferrer';
+                }
+            }
+
+            function initBannerSlider(images) {
+                const sliderContainer = document.getElementById('slider');
+                const sliderDotsContainer = document.getElementById('slider-dots');
+                sliderContainer.innerHTML = '';
+                sliderDotsContainer.innerHTML = '';
+                images.forEach(url => {
+                    const slide = document.createElement('div');
+                    slide.className = 'slide h-full';
+                    slide.style.backgroundImage = `url('${url}')`;
+                    sliderContainer.appendChild(slide);
+                });
+                const totalSlides = images.length;
+                if (totalSlides <= 1) return;
+                let currentSlide = 0;
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('w-2.5', 'h-2.5', 'rounded-full', 'bg-white', 'opacity-50', 'cursor-pointer', 'transition-opacity');
+                    dot.addEventListener('click', () => { currentSlide = i; updateSlider(); });
+                    sliderDotsContainer.appendChild(dot);
+                }
+                const sliderDots = sliderDotsContainer.children;
+                function updateSlider() {
+                    sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    for (let i = 0; i < sliderDots.length; i++) sliderDots[i].style.opacity = i === currentSlide ? '1' : '0.5';
+                }
+                setInterval(() => { currentSlide = (currentSlide + 1) % totalSlides; updateSlider(); }, 5000);
+                updateSlider();
+            }
+
+            // --- Announcement Modal Logic ---
+            const modal = document.getElementById('announcement-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const menuPengumuman = document.getElementById('menu-pengumuman');
+            const modalContent = document.getElementById('modal-content');
+
+            async function fetchAndShowAnnouncements() {
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => modal.classList.add('active'));
+                modalContent.innerHTML = `<div class="flex justify-center items-center p-10"><div class="w-8 h-8 border-4 border-indigo-200 border-t-indigo-500 rounded-full animate-spin"></div></div>`;
+
+                try {
+                    const url = `${SCRIPT_URL}?action=read&sheet=PENGUMUMAN`;
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error('Gagal memuat pengumuman.');
+                    const result = await response.json();
+                    if (result.status !== 'success') throw new Error(result.message);
+                    
+                    modalContent.innerHTML = ''; // Clear loader
+                    if (result.data.length === 0) {
+                        modalContent.innerHTML = `<p class="text-center text-gray-500">Tidak ada pengumuman saat ini.</p>`;
+                        return;
+                    }
+
+                    result.data.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'bg-gray-50 border border-gray-200 rounded-lg p-4';
+                        
+                        let displayDateTime = 'Tanggal tidak valid';
+                        let displayTime = '';
+                        if (item['Timestamp']) {
+                            const date = new Date(item['Timestamp']);
+                            if (!isNaN(date.getTime())) {
+                                const dateOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+                                const formattedDate = date.toLocaleDateString('id-ID', dateOptions);
+                                displayDateTime = `${item['HARI']}, ${formattedDate}`;
+                            }
+                        }
+                        if (item['WAKTU']) {
+                            const time = new Date(item['WAKTU']);
+                             if (!isNaN(time.getTime())) {
+                                const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+                                displayTime = time.toLocaleTimeString('id-ID', timeOptions).replace(/\./g, ':');
+                             }
+                        }
+                        let mediaHtml = '';
+                        if (item['MEDIA']) {
+                            if (/\.(jpeg|jpg|gif|png|webp)$/i.test(item['MEDIA'])) {
+                                mediaHtml = `<img src="${item['MEDIA']}" class="w-full h-auto rounded-md mt-3" alt="Media Pengumuman">`;
+                            } else {
+                                mediaHtml = `<a href="${item['MEDIA']}" target="_blank" class="text-indigo-600 hover:underline mt-3 block">Lihat Media</a>`;
+                            }
+                        }
+                        card.innerHTML = `
+                            <div class="flex justify-between items-start text-xs text-gray-500 mb-2">
+                                <span>${displayDateTime}</span>
+                                <span>Pukul: ${displayTime}</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-1">Untuk: ${item['PENGUMUMAN UNTUK?']}</h4>
+                            <p class="text-gray-700 whitespace-pre-wrap">${item['ISI PENGUMUMAN']}</p>
+                            ${mediaHtml}
+                        `;
+                        modalContent.appendChild(card);
+                    });
+                } catch (error) {
+                    modalContent.innerHTML = `<p class="text-center text-red-500">${error.message}</p>`;
+                }
+            }
+
+            menuPengumuman.addEventListener('click', (e) => {
+                e.preventDefault();
+                fetchAndShowAnnouncements();
+            });
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            
+            /**
+             * Fungsi untuk memulai aplikasi
+             */
+            function initializeApp() {
+                // Mulai ambil data, tapi jangan tunggu (non-blocking)
+                fetchSchoolInfo();
+
+                // Secara terpisah, atur timer untuk menyembunyikan splash screen
+                // Ini akan selalu berjalan, tidak peduli fetch berhasil atau gagal
+                setTimeout(() => {
+                    splashScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        splashScreen.style.display = 'none';
+                        mainApp.style.opacity = '1';
+                    }, 700); // Durasi transisi
+                }, 6000); // Total waktu splash screen terlihat (diubah menjadi 6 detik)
+            }
+            
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
