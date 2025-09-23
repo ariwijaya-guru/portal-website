@@ -20,7 +20,8 @@ const NavItem: React.FC<{
   page: Page;
   label: string;
   // FIX: Replace JSX.Element with React.ReactElement to avoid global JSX namespace issues.
-  icon: React.ReactElement;
+  // FIX: Cast React.ReactElement to allow cloning with className prop.
+  icon: React.ReactElement<any>;
   currentPage: Page;
   setCurrentPage: (page: Page) => void;
 }> = ({ page, label, icon, currentPage, setCurrentPage }) => {

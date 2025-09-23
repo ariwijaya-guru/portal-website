@@ -180,7 +180,7 @@ CREATE TABLE messages (
 
 ### Langkah 2.3: Mengisi Data Awal (Seeding)
 
-Gunakan **SQL Editor** lagi untuk memasukkan data awal dari `constants.ts` ke dalam database Anda.
+Gunakan **SQL Editor** lagi untuk memasukkan data awal dari aplikasi Anda ke dalam database. Jalankan skrip-skrip di bawah ini satu per satu.
 
 #### Data `site_config`:
 ```sql
@@ -204,10 +204,215 @@ VALUES (
 INSERT INTO projects (title, category, description, long_description, tech_stack, image_url, github_url, live_url)
 VALUES 
   ('Sistem Kasir Desktop', 'Desktop', 'Aplikasi Point-of-Sale (POS) desktop yang tangguh untuk bisnis retail.', 'Sistem Kasir Desktop ini dibangun menggunakan .NET (C#) dan WPF untuk antarmuka pengguna yang modern. Fitur termasuk manajemen inventaris, pelacakan penjualan, laporan harian, dan manajemen pelanggan. Dirancang untuk kecepatan dan keandalan di lingkungan offline.', '{"C#", ".NET", "WPF", "SQLite"}', 'https://picsum.photos/seed/project1/600/400', '#', '#'),
-  ('Aplikasi Booking Service', 'Mobile', 'Aplikasi mobile lintas platform untuk memesan jadwal layanan.', 'Dibangun dengan Flutter dan Dart, aplikasi ini memungkinkan pengguna untuk melihat jadwal yang tersedia, memesan layanan, menerima notifikasi pengingat, dan melakukan pembayaran. Terintegrasi dengan Firebase untuk backend dan otentikasi.', '{"Flutter", "Dart", "Firebase", "Google Maps API"}', 'https://picsum.photos/seed/project2/600/400', '#', NULL),
+  ('Aplikasi PWA Booking Service', 'Mobile', 'Aplikasi mobile PWA untuk memesan jadwal layanan.', 'Dibangun sebagai Progressive Web App (PWA) menggunakan React, aplikasi ini dapat di-install di perangkat mobile dan bekerja secara offline. Memungkinkan pengguna untuk melihat jadwal, memesan layanan, dan menerima notifikasi. Terintegrasi dengan Supabase untuk backend dan otentikasi.', '{"React", "TypeScript", "PWA", "Supabase"}', 'https://picsum.photos/seed/project2/600/400', '#', NULL),
   ('Company Profile Website', 'Web', 'Website profil perusahaan yang modern dan responsif.', 'Website ini menggunakan React dan Tailwind CSS untuk menciptakan pengalaman pengguna yang cepat dan menarik secara visual. Fitur termasuk animasi saat scroll, formulir kontak fungsional, dan desain yang sepenuhnya responsif. Di-deploy di Vercel untuk performa optimal.', '{"React", "TypeScript", "Tailwind CSS", "Vercel"}', 'https://picsum.photos/seed/project3/600/400', NULL, '#');
 ```
-*Lakukan hal yang sama untuk tabel `articles`, `music_works`, `timeline_events`, `ebooks`, dan `learning_videos` berdasarkan data di `constants.ts` Anda.*
+
+#### Data `articles`:
+-- Jalankan setiap perintah INSERT di bawah ini satu per satu.
+
+-- Artikel 1
+```sql
+INSERT INTO articles (title, excerpt, content, image_url, category, "date")
+VALUES
+(
+    'Membangun Aplikasi Web Modern dengan React dan Supabase',
+    'Panduan langkah demi langkah untuk mengintegrasikan Supabase sebagai backend pada aplikasi React Anda, mulai dari setup hingga CRUD.',
+    $$
+# Panduan: Mengintegrasikan React dengan Supabase
+
+## Pendahuluan
+Supabase adalah alternatif open-source untuk Firebase yang menyediakan database PostgreSQL, otentikasi, penyimpanan file, dan API instan. Menggabungkannya dengan React memungkinkan kita membangun aplikasi web full-stack dengan cepat.
+
+## Langkah 1: Setup Klien Supabase di Proyek React
+Pertama, instal library Supabase:
+`npm install @supabase/supabase-js`
+
+Kemudian, buat file `lib/supabaseClient.ts` untuk menginisialisasi klien. File ini akan membaca URL dan Kunci API dari environment variables, yang membuatnya aman.
+```typescript
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+```
+
+## Langkah 2: Mengambil Data (Read)
+Di dalam komponen React Anda, gunakan hook `useEffect` untuk mengambil data saat komponen pertama kali dimuat.
+```jsx
+import { useEffect, useState } from 'react';
+import { supabase } from './lib/supabaseClient';
+
+function MyComponent() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const { data, error } = await supabase.from('nama_tabel').select('*');
+      if (data) {
+        setData(data);
+      }
+    }
+    fetchData();
+  }, []);
+
+  return (
+    // Render your data here
+  );
+}
+```
+
+## Langkah 3: Menambah Data (Create)
+Untuk menambahkan data baru, buat fungsi yang memanggil metode `.insert()` dari Supabase.
+```jsx
+async function addData(newData) {
+  const { error } = await supabase.from('nama_tabel').insert([newData]);
+  if (error) {
+    console.error('Error adding data:', error);
+  } else {
+    // Refresh data atau update state
+  }
+}
+```
+Anda bisa memanggil fungsi ini dari sebuah form `onSubmit`.
+
+## Kesimpulan
+Dengan beberapa baris kode, Anda sudah bisa melakukan operasi database dasar dari aplikasi React Anda. Supabase menyederhanakan banyak pekerjaan backend, memungkinkan Anda untuk fokus pada pengembangan antarmuka pengguna yang hebat.
+    $$,
+    'https://picsum.photos/seed/article1/600/400',
+    'React',
+    '15 Juli 2024'
+);
+```
+
+-- Artikel 2
+```sql
+INSERT INTO articles (title, excerpt, content, image_url, category, "date")
+VALUES
+(
+    'Tips & Trik Mengajar Coding di SMK',
+    'Bagaimana membuat pelajaran koding menjadi menyenangkan dan mudah dipahami oleh siswa tingkat menengah...',
+    $$
+# Tips & Trik Efektif Mengajar Coding di SMK
+
+## Pendahuluan
+Menjadi guru coding di tingkat SMK memiliki tantangan tersendiri. Kita perlu menyeimbangkan antara teori yang solid dengan praktik yang menarik dan relevan dengan industri. Berikut beberapa tips yang saya temukan sangat efektif.
+
+## 1. Mulai dengan "Mengapa", Bukan "Bagaimana"
+Sebelum mengajarkan sintaksis sebuah loop, jelaskan masalah nyata yang bisa dipecahkan dengan loop tersebut. Misalnya, "Bagaimana kita menampilkan daftar 100 teman di media sosial tanpa menulis kode 100 kali?" Ini memberikan konteks dan motivasi.
+
+## 2. Proyek Mini di Setiap Sesi
+Daripada satu proyek besar di akhir semester, berikan proyek mini yang bisa diselesaikan dalam satu atau dua sesi. Contoh: membuat kalkulator sederhana, halaman login statis, atau game tebak angka. Kemenangan-kemenangan kecil ini membangun kepercayaan diri siswa.
+
+## 3. Gunakan Analogi yang Relevan
+Jelaskan konsep-konsep abstrak dengan analogi yang dipahami siswa. Variabel adalah 'kotak' untuk menyimpan sesuatu. Fungsi adalah 'resep' yang bisa dipanggil berulang kali. API adalah 'pelayan' di restoran yang mengambil pesanan (request) dan mengantarkan makanan (response).
+
+## 4. Debugging Bersama adalah Momen Belajar
+Ketika seorang siswa menemukan bug, jangan langsung berikan solusinya. Ajak seluruh kelas untuk menjadi 'detektif' dan mencari tahu penyebabnya bersama-sama. Ini mengajarkan keterampilan problem-solving yang sangat berharga.
+
+## 5. Hubungkan dengan Dunia Industri
+Undang alumni yang sudah bekerja sebagai developer, tunjukkan contoh-contoh website atau aplikasi populer dan bedah teknologinya, atau berikan tugas yang mensimulasikan permintaan dari klien nyata. Ini membuat mereka merasa apa yang dipelajari benar-benar berguna.
+
+## Kesimpulan
+Mengajar coding bukan hanya tentang mentransfer pengetahuan teknis, tetapi juga tentang menyalakan percikan rasa ingin tahu dan semangat untuk memecahkan masalah. Dengan pendekatan yang tepat, kita bisa mencetak generasi developer yang siap berkarya.
+    $$,
+    'https://picsum.photos/seed/article2/600/400',
+    'Pendidikan',
+    '10 Juli 2024'
+);
+```
+
+-- Artikel 3
+```sql
+INSERT INTO articles (title, excerpt, content, image_url, category, "date")
+VALUES
+(
+    'Pengenalan State Management di React',
+    'Memahami konsep dasar state management di React menggunakan Hooks seperti useState dan useContext...',
+    $$
+# Pengenalan State Management di React: Konsep Dasar
+
+## Apa itu State?
+Dalam React, "state" adalah objek JavaScript biasa yang merepresentasikan data yang dapat berubah seiring waktu dalam sebuah komponen. Ketika state sebuah komponen berubah, React akan secara otomatis me-render ulang komponen tersebut untuk menampilkan data yang baru. State adalah jantung dari interaktivitas dalam aplikasi React.
+
+## Mengapa State Management Penting?
+Bayangkan sebuah aplikasi e-commerce. Data seperti item di keranjang belanja, status login pengguna, atau filter produk yang aktif adalah state. Mengelola data ini secara efisien menjadi sangat penting seiring dengan bertambahnya kompleksitas aplikasi. Tanpa strategi state management yang baik, aplikasi akan sulit dipelihara dan rentan terhadap bug.
+
+## useState: Hook Paling Dasar
+Untuk komponen fungsional, React menyediakan hook bernama `useState`. Ini adalah cara paling sederhana untuk menambahkan state ke dalam komponen.
+
+Contoh penggunaan:
+```javascript
+import React, { useState } from 'react';
+
+function Counter() {
+  // Deklarasi state baru yang kita sebut "count"
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Anda menekan sebanyak {count} kali</p>
+      <button onClick={() => setCount(count + 1)}>
+        Klik saya
+      </button>
+    </div>
+  );
+}
+```
+Dalam contoh di atas, `useState(0)` menginisialisasi state `count` dengan nilai 0. `setCount` adalah fungsi yang kita gunakan untuk memperbarui nilai `count`.
+
+## useContext: Berbagi State Tanpa "Prop Drilling"
+Ketika Anda perlu membagikan state ke banyak komponen yang berada di level yang berbeda dalam pohon komponen, meneruskan props secara manual (prop drilling) bisa menjadi merepotkan. `useContext` hadir sebagai solusi. Hook ini memungkinkan Anda untuk 'berlangganan' ke sebuah 'context' React, memungkinkan komponen untuk mengakses data global tanpa perlu menerimanya melalui props.
+
+## Kapan Menggunakan State Management yang Lebih Kompleks?
+Untuk aplikasi yang sangat besar, menggunakan `useState` dan `useContext` saja mungkin tidak cukup. Di sinilah library state management pihak ketiga seperti Redux, Zustand, atau MobX berperan. Library-library ini menyediakan pola dan alat yang lebih terstruktur untuk mengelola state global yang kompleks.
+
+## Kesimpulan
+Memahami state adalah langkah fundamental dalam menguasai React. Mulailah dengan `useState` untuk state lokal komponen, dan gunakan `useContext` saat Anda perlu berbagi state. Seiring bertambahnya pengalaman, Anda akan dapat menentukan kapan saat yang tepat untuk mengadopsi solusi state management yang lebih canggih.
+    $$,
+    'https://picsum.photos/seed/article3/600/400',
+    'React',
+    '5 Juli 2024'
+);
+```
+
+#### Data `music_works`:
+```sql
+INSERT INTO music_works (title, artist, type, embed_url)
+VALUES
+  ('Guitar Solo Improvisation', 'Mr. Ari Wijaya', 'youtube', 'https://www.youtube.com/embed/dQw4w9WgXcQ'),
+  ('Acoustic Melody', 'Mr. Ari Wijaya', 'soundcloud', 'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/336292271&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true');
+```
+
+#### Data `timeline_events`:
+```sql
+INSERT INTO timeline_events ("year", title, description)
+VALUES
+  ('2015', 'Lulus Kuliah', 'Meraih gelar Sarjana Komputer dengan fokus pada rekayasa perangkat lunak.'),
+  ('2016', 'Proyek Besar Pertama', 'Mengembangkan sistem informasi manajemen untuk perusahaan manufaktur lokal.'),
+  ('2018', 'Mulai Mengajar di SMK', 'Memulai karir sebagai guru Rekayasa Perangkat Lunak (RPL) di SMK.'),
+  ('2020', 'Rilis Single Musik Pertama', 'Merilis lagu instrumental gitar pertama di platform digital.'),
+  ('2022', 'Memulai Freelance', 'Secara resmi menawarkan jasa pembuatan aplikasi desktop dan mobile.');
+```
+
+#### Data `ebooks`:
+```sql
+INSERT INTO ebooks (title, description, cover_image_url, pdf_url)
+VALUES
+  ('Dasar-Dasar Pemrograman React', 'Buku panduan lengkap untuk memulai pengembangan aplikasi web dengan React bagi pemula.', 'https://picsum.photos/seed/ebook1/400/600', 'https://www.tutorialspoint.com/reactjs/reactjs_tutorial.pdf'),
+  ('React Hooks untuk Profesional', 'Pelajari konsep mendalam dan pola penggunaan React Hooks untuk membangun aplikasi yang efisien.', 'https://picsum.photos/seed/ebook2/400/600', 'https://www.unf.edu/~wkloster/2220/ppts/c1.pdf'),
+  ('Panduan Praktis C# .NET', 'Materi ajar esensial untuk membangun aplikasi desktop yang tangguh dengan C# dan .NET Framework.', 'https://picsum.photos/seed/ebook3/400/600', 'https://www.unf.edu/~wkloster/2220/ppts/c1.pdf');
+```
+
+#### Data `learning_videos`:
+```sql
+INSERT INTO learning_videos (title, description, embed_url, thumbnail_url)
+VALUES
+  ('Video 1: Setup Lingkungan React', 'Panduan langkah demi langkah untuk menginstal dan mengkonfigurasi proyek React dengan Vite.', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'https://picsum.photos/seed/video1/600/400'),
+  ('Video 2: Komponen Dasar di React', 'Mengenal JSX, props, dan state untuk membangun komponen UI yang dinamis.', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'https://picsum.photos/seed/video2/600/400'),
+  ('Video 3: State Management dengan Context API', 'Tutorial sederhana mengenai cara mengelola state aplikasi React menggunakan Context API.', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'https://picsum.photos/seed/video3/600/400');
+```
 
 ---
 
